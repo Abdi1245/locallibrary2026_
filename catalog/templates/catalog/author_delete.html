@@ -1,0 +1,22 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+
+<h1>Delete Author {{ author.first_name }} {{ author.last_name }}</h1>
+
+{% if perms.catalog.delete_author %}
+    {% if author.book_set.count == 0 %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="submit" class="btn btn-danger" value="Delete">
+            <a href="{% url 'author_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    {% else %}
+        <p>This author cann't be deleted because they have associated books.</p>
+        <a href="{% url 'author_list' %}" class="btn btn-secondary">Back to Author List</a>
+    {% endif %}
+{% else %}
+    <p>You do not have permission to access this feature.</p>
+    <a href="{% url 'index' %}">Home</a>
+{% endif %}
+
+{% endblock %}
